@@ -1,8 +1,12 @@
 #!/bin/sh
 set -eu
-
-if command -v swaync >/dev/null 2>&1; then
-    exec swaync
+if ! command -v swaync >/dev/null 2>&1; then
+    exec mako
 fi
-
-exec mako
+# Session-only override also handles D-Bus activation by notification clients.
+# It disappears at logout and does not change other desktop configurations.
+dropin="${XDG_RUNTIME_DIR:?}/systemd/user/swaync.service.d"
+mkdir -p "$dropin"
+printf '[Service]\nExecStart=\nExecStart=%s/.config/hypr/scripts/run-notifications\n' "$HOME" > "$dropin/hypr-controls.conf"
+systemctl --user daemon-reload
+exec systemctl --user start swaync.service

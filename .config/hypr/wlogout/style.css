@@ -9,12 +9,12 @@ window {
 }
 
 button {
-  color: #c8d3f5;
-  background-color: rgba(30, 32, 48, 0.92);
+  color: #e6e0f0;
+  background-color: rgba(34, 31, 48, 0.97);
   background-repeat: no-repeat;
   background-position: center 38%;
   background-size: 30%;
-  border: 1px solid rgba(68, 74, 115, 0.78);
+  border: 1px solid #4c425e;
   border-radius: 20px;
   margin: 22px;
   padding: 128px 26px 28px;
@@ -26,13 +26,13 @@ button {
 button:hover,
 button:focus {
   color: #1e2030;
-  background-color: #82aaff;
-  border-color: #c099ff;
-  box-shadow: 0 0 24px rgba(130, 170, 255, 0.34);
+  background-color: #b6a0df;
+  border-color: #c7b3e9;
+  box-shadow: 0 0 24px rgba(182, 160, 223, 0.24);
 }
 
 button:active {
-  background-color: #c099ff;
+  background-color: #c7b3e9;
 }
 
 #lock {

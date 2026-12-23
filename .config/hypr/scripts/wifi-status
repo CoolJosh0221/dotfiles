@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+import json
+import gi
+gi.require_version('NM', '1.0')
+from gi.repository import NM
+
+try:
+    client = NM.Client.new(None)
+    devices = [d for d in client.get_devices() if isinstance(d, NM.DeviceWifi)]
+    active = next((d.get_active_access_point() for d in devices if d.get_active_access_point()), None)
+    if not client.wireless_get_enabled():
+        result = {'text': '󰖪  Off', 'class': 'disabled', 'tooltip': 'Wi-Fi is off · click to enable or choose a network'}
+    elif active:
+        name = NM.utils_ssid_to_utf8(active.get_ssid().get_data())
+        freq = active.get_frequency()
+        band = '2.4 GHz' if freq < 3000 else ('5 GHz' if freq < 5925 else '6 GHz')
+        result = {'text': '󰖩  ' + (name if len(name) <= 18 else name[:17] + '…'), 'class': 'connected', 'tooltip': f'{name} · {band} · {active.get_strength()}% signal\nClick to connect, disconnect or choose a band'}
+    else:
+        result = {'text': '󰖪  Wi-Fi', 'class': 'disconnected', 'tooltip': 'Not connected · click to choose a network'}
+    print(json.dumps(result))
+except Exception:
+    print(json.dumps({'text': '󰖪  Wi-Fi', 'class': 'disabled', 'tooltip': 'NetworkManager unavailable'}))

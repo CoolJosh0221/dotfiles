@@ -1,0 +1,95 @@
+#!/usr/bin/python3
+"""Render current device names into SwayNC and apply explicit device actions."""
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+import gi
+gi.require_version('NM','1.0')
+from gi.repository import Gio, GLib, NM
+ROOT = Path(__file__).resolve().parent.parent
+RUNTIME = Path(os.environ.get('XDG_RUNTIME_DIR', '/run/user/' + str(os.getuid()))) / 'hypr-controls'
+
+def run(*args):
+    return subprocess.check_output(args, text=True, timeout=3).strip()
+
+def bluez():
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+        return bus.call_sync('org.bluez', '/', 'org.freedesktop.DBus.ObjectManager', 'GetManagedObjects', None, GLib.VariantType.new('(a{oa{sa{sv}}})'), Gio.DBusCallFlags.NONE, 2000, None).unpack()[0]
+    except GLib.Error:
+        return {}
+
+def render():
+    data = json.loads((ROOT / 'swaync/config.json').read_text())
+    wifi = 'Wi-Fi unavailable'
+    try:
+        client = NM.Client.new(None)
+        wifi = 'Wi-Fi off' if not client.wireless_get_enabled() else 'Wi-Fi disconnected'
+        for device in client.get_devices():
+            if isinstance(device, NM.DeviceWifi) and device.get_active_access_point():
+                ap = device.get_active_access_point()
+                wifi = NM.utils_ssid_to_utf8(ap.get_ssid().get_data())
+                break
+    except GLib.Error: pass
+    devices = [(path, props['org.bluez.Device1']) for path, props in bluez().items() if 'org.bluez.Device1' in props]
+    connected = [props.get('Alias', 'Device') for _, props in devices if props.get('Connected')]
+    summary = 'Wi-Fi · ' + wifi + '\nBluetooth · ' + (', '.join(connected) if connected else 'No device connected')
+    data['widget-config']['label#devices'] = {'text': summary, 'max-lines': 3}
+    audio_actions = []
+    try:
+        default = run('pactl', 'get-default-sink')
+        for sink in json.loads(run('pactl', '-f', 'json', 'list', 'sinks')):
+            name = sink.get('description', sink['name'])
+            if '[' in name: name = name.rsplit('[',1)[-1].rstrip(']')
+            name = name[:42]
+            audio_actions.append({'label': ('●  ' if sink['name'] == default else '○  ') + name, 'command': shlex.quote(str(ROOT/'scripts/control-center')) + ' output ' + str(sink['index'])})
+    except (OSError, ValueError, subprocess.SubprocessError): pass
+    data['widget-config']['buttons-grid#outputs'] = {'buttons-per-row': 1, 'actions': audio_actions or [{'label':'No audio output available','command':'true'}]}
+    paired = []
+    for _, props in devices:
+        mac = props.get('Address','')
+        if not (props.get('Paired') or props.get('Connected')) or not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', mac): continue
+        paired.append({'label': ('Disconnect · ' if props.get('Connected') else 'Connect · ') + props.get('Alias',mac)[:32], 'command': shlex.quote(str(ROOT/'scripts/control-center')) + ' bluetooth ' + mac})
+    if paired:
+        data['widgets'].insert(data['widgets'].index('label#sound'), 'buttons-grid#paired')
+        data['widget-config']['buttons-grid#paired']={'buttons-per-row':1,'actions':paired}
+    RUNTIME.mkdir(mode=0o700, parents=True, exist_ok=True)
+    temporary = RUNTIME / ('config.' + str(os.getpid()) + '.json')
+    temporary.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    temporary.replace(RUNTIME / 'config.json')
+    return RUNTIME / 'config.json'
+
+def main():
+    action = sys.argv[1] if len(sys.argv)>1 else 'toggle'
+    if action == 'output':
+        index = sys.argv[2]
+        sinks = json.loads(run('pactl','-f','json','list','sinks'))
+        sink = next((s for s in sinks if str(s['index']) == index), None)
+        if sink is None: raise ValueError('Audio device is no longer available')
+        run('pactl','set-default-sink',index)
+        for stream in json.loads(run('pactl','-f','json','list','sink-inputs')):
+            run('pactl','move-sink-input',str(stream['index']),index)
+    elif action == 'bluetooth':
+        mac = sys.argv[2]
+        devices = bluez()
+        item = next(((p, interfaces['org.bluez.Device1']) for p,interfaces in devices.items() if interfaces.get('org.bluez.Device1',{}).get('Address')==mac), None)
+        if item is None: raise ValueError('Bluetooth device is no longer available')
+        path, props = item
+        method = 'Disconnect' if props.get('Connected') else 'Connect'
+        Gio.bus_get_sync(Gio.BusType.SYSTEM,None).call_sync('org.bluez',path,'org.bluez.Device1',method,None,None,Gio.DBusCallFlags.NONE,20000,None)
+    path = render()
+    if action == 'prepare':
+        print(path); return
+    subprocess.run(['swaync-client','-R'],check=True,timeout=3)
+    if action in ('toggle','open'):
+        subprocess.run(['swaync-client','-t' if action=='toggle' else '-op'],check=True,timeout=3)
+
+if __name__ == '__main__':
+    try: main()
+    except (OSError, ValueError, GLib.Error, subprocess.SubprocessError) as error:
+        subprocess.run(['notify-send','Control center',str(error)[:220]])
+        raise SystemExit(1)

@@ -1,155 +1,82 @@
-:root {
-  --mpris-album-art-icon-size: 72px;
-}
-
-* {
-  font-family: "Hyprland UI", "JetBrainsMono Nerd Font";
-  font-size: 13px;
-  color: #c8d3f5;
-  outline: none;
-}
-
-notificationwindow,
-blankwindow {
-  background: transparent;
-}
-
+:root { --mpris-album-art-icon-size: 80px; }
+* { font-family: "Hyprland UI", "JetBrainsMono Nerd Font"; font-size: 14px; color: #e6e0f0; outline: none; }
+notificationwindow, blankwindow { background: transparent; }
 .control-center {
-  background: rgba(30, 32, 48, 0.94);
-  border: 1px solid rgba(130, 170, 255, 0.45);
-  border-radius: 18px;
-  box-shadow: 0 14px 34px rgba(17, 18, 29, 0.48);
-  padding: 10px;
+  background: rgba(34, 31, 48, 0.94);
+  border: 2px solid #a995ce;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(12, 9, 20, 0.40);
+  padding: 16px;
 }
-
-.control-center-list {
-  background: transparent;
+.control-center-list { background: transparent; }
+.control-center-list-placeholder { color: #b5a9c6; padding: 22px; }
+.widget-title { margin: 0 4px 8px; padding: 5px 0; background: transparent; }
+.widget-title > label { font-size: 22px; font-weight: 700; }
+.widget-title > button { padding: 6px 12px; border-radius: 8px; background: #302b40; color: #cbb3ed; }
+.widget-title > button:hover { background: #443952; }
+.widget-label { margin: 8px 6px 4px; padding: 4px 0; }
+.widget-label > label { font-size: 13px; color: #b5a9c6; }
+.widget-buttons-grid { margin: 4px 0; padding: 0; background: transparent; }
+.widget-buttons-grid > flowbox > flowboxchild { padding: 4px; }
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  min-height: 40px; padding: 7px 10px;
+  background: #302b40; border: 1px solid #4c425e; border-radius: 11px;
+  font-size: 13px; transition: background-color 140ms ease;
 }
+.widget-buttons-grid > flowbox > flowboxchild > button:hover { background: #443952; border-color: #a995ce; }
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked,
+.widget-buttons-grid > flowbox > flowboxchild > button.active { background: #a995ce; color: #211c2e; }
+.widget-volume { margin: 5px 4px 9px; padding: 12px; background: #292435; border-radius: 12px; }
+.widget-volume trough { min-height: 7px; border-radius: 8px; background: #40364e; }
+.widget-volume highlight { border-radius: 8px; background: #b6a0df; }
+.widget-volume slider { background: #e5d8f8; min-width: 15px; min-height: 15px; border-radius: 50%; }
+.widget-volume button { background: #3b2e4c; border-radius: 8px; padding: 6px 10px; }
+.widget-dnd { margin: 4px; padding: 10px 12px; background: #292435; border-radius: 12px; }
+.widget-dnd > switch { border-radius: 20px; background: #4c425e; }
+.widget-dnd > switch:checked { background: #a995ce; }
+.widget-mpris { margin: 5px 4px; padding: 0; }
+.widget-mpris-player { padding: 12px; background: #302b40; border: 1px solid #4c425e; border-radius: 12px; }
+.notification-row { margin: 4px 0; outline: none; }
+.notification-row:focus, .notification-row:hover { background: transparent; }
+.notification-background { padding: 5px; background: transparent; }
+.notification { background: #292435; border: 1px solid #4c425e; border-radius: 12px; padding: 0; }
+.notification-content { padding: 12px; background: transparent; }
+.notification-default-action, .notification-action { background: transparent; border-radius: 10px; }
+.notification-default-action:hover, .notification-action:hover { background: #3b2e4c; }
+.notification-action { color: #d3bff4; border-top: 1px solid #4c425e; }
+.summary { font-size: 14px; font-weight: 700; color: #eee7f8; }
+.body { color: #c7bdd6; }
+.time { font-size: 12px; color: #b5a9c6; }
+.close-button { min-width: 24px; min-height: 24px; margin: 6px; padding: 0; background: #3b2e4c; border-radius: 50%; color: #e8a2bb; }
+.close-button:hover { background: #674359; }
+.notification.critical { border-color: #e8a2bb; }
 
-.control-center-list-placeholder {
-  color: #7a88cf;
-  padding: 28px;
-}
-
-.notification-row {
-  outline: none;
-  margin: 5px 0;
-}
-
-.notification-row:focus,
-.notification-row:hover {
-  background: transparent;
-}
-
-.notification-background {
-  padding: 5px 9px;
-  background: transparent;
-}
-
-.notification {
+/* Artwork provides color; the plum overlay keeps controls legible. */
+.widget-mpris .widget-mpris-player {
+  margin: 6px 4px 10px;
   padding: 0;
-  background: rgba(34, 36, 54, 0.96);
-  border: 1px solid rgba(68, 74, 115, 0.72);
+  border: 1px solid #79638f;
   border-radius: 14px;
-  box-shadow: 0 7px 20px rgba(17, 18, 29, 0.36);
+  background: #302b40;
+  box-shadow: 0 5px 16px rgba(12, 9, 20, 0.24);
 }
-
-.notification-content {
-  padding: 12px 13px;
-  background: transparent;
+.widget-mpris .widget-mpris-player .mpris-background { filter: blur(14px); opacity: 0.72; }
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  background-color: rgba(34, 26, 47, 0.70);
+  padding: 16px;
+  border-radius: 14px;
 }
-
-.notification-default-action,
-.notification-action {
-  background: transparent;
-  border-radius: 12px;
+.widget-mpris .widget-mpris-player .widget-mpris-album-art {
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(12, 9, 20, 0.35);
 }
-
-.notification-default-action:hover {
-  background: rgba(47, 51, 77, 0.97);
+.widget-mpris .widget-mpris-player .widget-mpris-title { font-size: 17px; font-weight: 700; color: #f1e9fa; }
+.widget-mpris .widget-mpris-player .widget-mpris-subtitle { font-size: 13px; color: #cec1de; }
+.widget-mpris .widget-mpris-player button {
+  min-width: 32px; min-height: 32px; padding: 5px;
+  border-radius: 50%; background: rgba(63, 49, 80, 0.70);
+  transition: background-color 140ms ease;
 }
-
-.notification-action {
-  color: #82aaff;
-  border-top: 1px solid rgba(68, 74, 115, 0.58);
-}
-
-.notification-action:hover {
-  color: #1e2030;
-  background: #82aaff;
-}
-
-.summary {
-  color: #c8d3f5;
-  font-weight: 650;
-  font-size: 14px;
-}
-
-.time {
-  color: #7a88cf;
-  font-size: 11px;
-}
-
-.body {
-  color: #a9b8e8;
-}
-
-.close-button {
-  min-width: 22px;
-  min-height: 22px;
-  margin: 7px;
-  padding: 0;
-  color: #ff757f;
-  background: rgba(47, 51, 77, 0.90);
-  border-radius: 999px;
-}
-
-.close-button:hover {
-  color: #1e2030;
-  background: #ff757f;
-}
-
-.notification.critical {
-  border-color: rgba(255, 117, 127, 0.82);
-}
-
-.notification.low {
-  border-color: rgba(122, 136, 207, 0.50);
-}
-
-.widget-title,
-.widget-dnd,
-.widget-mpris {
-  margin: 5px 4px;
-  padding: 10px 12px;
-  background: rgba(47, 51, 77, 0.66);
-  border: 1px solid rgba(68, 74, 115, 0.62);
-  border-radius: 13px;
-}
-
-.widget-title > label {
-  color: #c8d3f5;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.widget-title > button,
-.widget-dnd > switch {
-  color: #82aaff;
-  background: rgba(30, 32, 48, 0.82);
-  border: 1px solid rgba(130, 170, 255, 0.42);
-  border-radius: 9px;
-  padding: 5px 10px;
-}
-
-.widget-title > button:hover,
-.widget-dnd > switch:checked {
-  color: #1e2030;
-  background: linear-gradient(100deg, #82aaff, #c099ff);
-}
-
-.widget-mpris-player {
-  padding: 8px;
-  background: rgba(30, 32, 48, 0.62);
-  border-radius: 11px;
-}
+.widget-mpris .widget-mpris-player button:hover { background: #66517e; }
+.widget-mpris .widget-mpris-player button:active { background: #806398; }
+.widget-mpris .widget-mpris-player button:disabled { opacity: 0.35; }

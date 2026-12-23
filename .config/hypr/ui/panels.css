@@ -1,0 +1,34 @@
+* { font-family: "Hyprland UI", "JetBrainsMono Nerd Font"; font-size: 14px; }
+window { background: rgba(34, 31, 48, 0.94); color: #e6e0f0; }
+button, entry, combobox button {
+  background: #302b40; color: #e6e0f0; border: 1px solid #4c425e;
+  border-radius: 10px; padding: 9px 12px;
+}
+button:hover { background: #443952; border-color: #a995ce; }
+button:focus, entry:focus { border-color: #b6a0df; }
+button.suggested-action { background: #a995ce; color: #211c2e; }
+.title { font-size: 23px; font-weight: 700; color: #eee7f8; }
+.dim-label { color: #b5a9c6; font-size: 13px; }
+.section { font-size: 15px; font-weight: 700; color: #c7b3e9; }
+.workspace { background: #292435; border: 1px solid #4c425e; border-radius: 14px; padding: 14px; }
+.workspace.current { border-color: #b6a0df; }
+.window-card { min-height: 64px; }
+.shortcut { background: #302b40; border-radius: 9px; padding: 8px 12px; color: #d3bff4; }
+list, row, flowbox { background: transparent; }
+row { padding: 7px 0; border-bottom: 1px solid #393145; }
+
+/* Shared focus, motion and readable disabled states. */
+button { transition: background-color 120ms ease, border-color 120ms ease; }
+button:disabled { color: #9b90ac; background: #292435; }
+button:focus { outline: 2px solid #b6a0df; outline-offset: -3px; }
+.workspace.current { background: #332b43; border: 2px solid #b6a0df; padding: 13px; }
+selection { background: #66517e; color: #eee7f8; }
+menu { background: #221f30; color: #e6e0f0; border: 1px solid #b6a0df; padding: 6px; }
+menuitem { padding: 8px 12px; }
+menuitem:hover { background: #443952; }
+
+button:active { background: #514160; border-color: #c7b3e9; }
+entry { background: rgba(48, 43, 64, 0.92); }
+switch { background: #443952; border: 1px solid #5b4b70; border-radius: 18px; }
+switch:checked { background: #a995ce; }
+switch slider { background: #eee7f8; border-radius: 50%; }

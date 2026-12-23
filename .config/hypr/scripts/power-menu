@@ -1,11 +1,7 @@
 #!/bin/sh
 set -eu
 
-if command -v wlogout >/dev/null 2>&1; then
-    exec wlogout --buttons-per-row 5
-fi
-
-# Keep the old lightweight menu as a recovery path if wlogout is unavailable.
+# Compact menu, dismissed with Escape or an outside click.
 config="$HOME/.config/hypr/fuzzel/power.ini"
 choice=$(printf '%s\n' "󰌾  Lock" "󰍃  Log out" "󰤄  Suspend" "󰜉  Restart" "󰐥  Shut down" |
     fuzzel --config="$config" --dmenu --cache=/dev/null) || exit 0

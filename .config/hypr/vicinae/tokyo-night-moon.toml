@@ -5,15 +5,15 @@ variant = "dark"
 inherits = "vicinae-dark"
 
 [colors.core]
-background = "#222436"
+background = "#221f30"
 foreground = "#c8d3f5"
-secondary_background = "#1e2030"
-border = "#444a73"
-accent = "#82aaff"
-accent_foreground = "#1e2030"
+secondary_background = "#292435"
+border = "#514361"
+accent = "#b6a0df"
+accent_foreground = "#292435"
 
 [colors.accents]
-blue = "#82aaff"
+blue = "#b6a0df"
 cyan = "#86e1fc"
 purple = "#c099ff"
 magenta = "#c099ff"
@@ -24,39 +24,39 @@ green = "#c3e88d"
 
 [colors.text]
 default = "#c8d3f5"
-muted = "#7a88cf"
-placeholder = "#7a88cf"
+muted = "#b5a9c6"
+placeholder = "#b5a9c6"
 danger = "#ff757f"
 success = "#c3e88d"
-selection = { background = "#82aaff", foreground = "#1e2030" }
+selection = { background = "#b6a0df", foreground = "#292435" }
 
 [colors.input]
-background = "#1e2030"
-border = "#444a73"
-border_focus = "#82aaff"
+background = "#292435"
+border = "#514361"
+border_focus = "#b6a0df"
 border_error = "#ff757f"
 
 [colors.main_window]
-border = "#444a73"
-footer = { background = "#1e2030" }
+border = "#514361"
+footer = { background = "#292435" }
 
 [colors.list.item.selection]
-background = "#2f334d"
+background = "#3b2e4c"
 foreground = "#c8d3f5"
-secondary_background = "#444a73"
+secondary_background = "#514361"
 secondary_foreground = "#c8d3f5"
 
 [colors.grid.item]
-background = "#1e2030"
-hover = { outline = "#82aaff" }
+background = "#292435"
+hover = { outline = "#b6a0df" }
 selection = { outline = "#c099ff" }
 
 [colors.scrollbars]
-background = "#444a73"
+background = "#514361"
 
 [colors.shortcut]
-border = "#444a73"
+border = "#514361"
 
 [colors.loading]
-bar = "#82aaff"
+bar = "#b6a0df"
 spinner = "#c099ff"

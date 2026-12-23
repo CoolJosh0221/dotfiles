@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Keyboard Shortcuts
+Exec=/home/hosh/.config/hypr/scripts/desktop-tools shortcuts
+Icon=preferences-desktop-keyboard-shortcuts
+Terminal=false
+Categories=Utility;
+Keywords=help;keys;bindings;cheatsheet;

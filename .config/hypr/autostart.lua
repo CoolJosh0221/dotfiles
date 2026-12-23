@@ -1,6 +1,7 @@
 hl.on("hyprland.start", function()
 	-- Small, non-overlapping session stack. KDE services are not disabled globally.
 	hl.exec_cmd("waybar")
+	hl.exec_cmd("$HOME/.config/hypr/scripts/start-input-method")
 	hl.exec_cmd("$HOME/.config/hypr/scripts/start-network-applet")
 	hl.exec_cmd("$HOME/.config/hypr/scripts/start-notifications")
 	hl.exec_cmd("hyprpaper")

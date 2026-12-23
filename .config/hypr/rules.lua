@@ -51,7 +51,7 @@ end
 -- Small control panels behave better as centered utility windows.
 hl.window_rule({
 	name = "float-control-panels",
-	match = { class = "^(pavucontrol|nm-connection-editor|blueman-manager)$" },
+	match = { class = "^(pavucontrol|nm-connection-editor|blueman-manager|desktop-tools|sharing-panel)$" },
 	float = true,
 	center = true,
 	opacity = "0.98 override 0.95 override",
@@ -118,4 +118,26 @@ hl.layer_rule({
 	blur = true,
 	ignore_alpha = 0.20,
 	no_anim = true,
+})
+
+-- Native initial placement: no post-open move from the center of the screen.
+hl.window_rule({
+    name = "anchor-network-popovers",
+    match = { class = "^(wifi-panel|bluetooth-panel|volume-panel)$" },
+    float = true,
+    center = false,
+    move = { "max(14,min(cursor_x-window_w/2,monitor_w-window_w-14))", "62" },
+    opacity = "1.0 override 1.0 override",
+    animation = "popin 98%",
+    rounding = 14,
+})
+
+-- A short fade keeps menu motion small, independent of panel dimensions.
+hl.layer_rule({
+    name = "soft-menu-surfaces",
+    match = { namespace = "^(power-menu|language-picker|swaync-control-center)$" },
+    blur = true,
+    ignore_alpha = 0.20,
+    no_anim = false,
+    animation = "fade",
 })

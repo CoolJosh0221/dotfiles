@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
 
+# Keep the secret agent available; Waybar hides its duplicate tray icon.
 pgrep -u "$(id -u)" -x nm-applet >/dev/null 2>&1 && exit 0
 exec /usr/bin/nm-applet --indicator

@@ -4,36 +4,43 @@
   "positionY": "top",
   "layer": "overlay",
   "control-center-layer": "top",
-  "control-center-margin-top": 58,
+  "control-center-margin-top": 8,
   "control-center-margin-bottom": 12,
   "control-center-margin-right": 12,
   "control-center-margin-left": 12,
   "notification-window-width": 420,
-  "control-center-width": 430,
-  "control-center-height": 720,
+  "control-center-width": 500,
+  "control-center-height": 1060,
   "notification-icon-size": 52,
   "notification-body-image-height": 100,
   "notification-body-image-width": 200,
   "timeout": 6,
   "timeout-low": 4,
   "timeout-critical": 0,
-  "fit-to-screen": false,
+  "fit-to-screen": true,
   "keyboard-shortcuts": true,
   "image-visibility": "when-available",
-  "transition-time": 140,
-  "hide-on-clear": true,
+  "transition-time": 160,
+  "hide-on-clear": false,
   "hide-on-action": true,
   "notification-grouping": true,
   "script-fail-notify": true,
   "widgets": [
     "title",
-    "dnd",
+    "label#devices",
+    "buttons-grid",
+    "label#sound",
+    "buttons-grid#outputs",
+    "volume",
     "mpris",
+    "buttons-grid#tools",
+    "label#history",
+    "dnd",
     "notifications"
   ],
   "widget-config": {
     "title": {
-      "text": "Notifications",
+      "text": "Control center",
       "clear-all-button": true,
       "button-text": "Clear"
     },
@@ -44,6 +51,106 @@
       "show-album-art": "when-available",
       "autohide": true,
       "loop-carousel": false
+    },
+    "buttons-grid": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰖩  Wi-Fi",
+          "command": "$HOME/.config/hypr/scripts/quick-control wifi"
+        },
+        {
+          "label": "󰂯  Bluetooth",
+          "command": "$HOME/.config/hypr/scripts/quick-control bluetooth"
+        },
+        {
+          "label": "󰝟  Sound muted",
+          "command": "$HOME/.config/hypr/scripts/quick-control speaker",
+          "type": "toggle",
+          "update-command": "$HOME/.config/hypr/scripts/quick-control speaker-state"
+        },
+        {
+          "label": "󰍬  Mic muted",
+          "type": "toggle",
+          "command": "$HOME/.config/hypr/scripts/quick-control mic",
+          "update-command": "$HOME/.config/hypr/scripts/quick-control mic-state"
+        },
+        {
+          "label": "󰄀  Screenshot",
+          "command": "$HOME/.config/hypr/scripts/quick-control screenshot"
+        },
+        {
+          "label": "󰅌  Clipboard",
+          "command": "$HOME/.config/hypr/scripts/quick-control clipboard"
+        }
+      ]
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-label": true,
+      "expand-button-label": "Apps",
+      "collapse-button-label": "Hide",
+      "empty-list-label": "No apps playing audio",
+      "animation-duration": 160
+    },
+    "label#devices": {
+      "text": "Device status",
+      "max-lines": 3
+    },
+    "label#sound": {
+      "text": "SOUND & OUTPUT",
+      "max-lines": 1
+    },
+    "label#history": {
+      "text": "NOTIFICATIONS",
+      "max-lines": 1
+    },
+    "buttons-grid#tools": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰖲  Overview",
+          "command": "$HOME/.config/hypr/scripts/quick-control overview"
+        },
+        {
+          "label": "󰌌  Shortcuts",
+          "command": "$HOME/.config/hypr/scripts/quick-control shortcuts"
+        },
+        {
+          "label": "󰍉  Search",
+          "command": "$HOME/.config/hypr/scripts/quick-control search"
+        },
+        {
+          "label": "󰌾  Lock",
+          "command": "$HOME/.config/hypr/scripts/quick-control lock"
+        },
+        {
+          "label": "󰤄  Suspend",
+          "command": "$HOME/.config/hypr/scripts/quick-control suspend"
+        },
+        {
+          "label": "󰍹  Screen sharing",
+          "command": "$HOME/.config/hypr/scripts/quick-control share"
+        },
+        {
+          "label": "󰄀  Annotate",
+          "command": "$HOME/.config/hypr/scripts/quick-control annotate"
+        },
+        {
+          "label": "󰃠  Brightness −",
+          "command": "$HOME/.config/hypr/scripts/quick-control brightness-down"
+        },
+        {
+          "label": "󰃠  Brightness +",
+          "command": "$HOME/.config/hypr/scripts/quick-control brightness-up"
+        }
+      ]
+    },
+    "buttons-grid#outputs": {
+      "buttons-per-row": 1,
+      "actions": []
     }
-  }
+  },
+  "control-center-exclusive-zone": true
 }

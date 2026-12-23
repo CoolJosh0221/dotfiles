@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+case ${1:-} in
+    speaker-state)
+        if wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED; then
+            printf 'true\n'
+        else
+            printf 'false\n'
+        fi
+        exit ;;
+    speaker)
+        case ${SWAYNC_TOGGLE_STATE:-} in
+            true) exec swayosd-client --output-volume mute ;;
+            false) exec swayosd-client --output-volume unmute ;;
+            *) exec "$HOME/.config/hypr/scripts/osd-control" volume-mute ;;
+        esac ;;
+    mic-state)
+        if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
+            printf 'true\n'
+        else
+            printf 'false\n'
+        fi
+        exit ;;
+    mic)
+        case ${SWAYNC_TOGGLE_STATE:-} in
+            true) exec swayosd-client --input-volume mute ;;
+            false) exec swayosd-client --input-volume unmute ;;
+            *) exec "$HOME/.config/hypr/scripts/osd-control" mic-mute ;;
+        esac ;;
+esac
+swaync-client -cp >/dev/null 2>&1 || true
+case ${1:-} in
+    lock|suspend) exec "$HOME/.config/hypr/scripts/power-action" "$1" ;;
+    share) exec "$HOME/.config/hypr/scripts/sharing-panel" ;;
+    annotate) sleep 0.2; exec "$HOME/.config/hypr/scripts/screenshot" annotate ;;
+    brightness-up) exec "$HOME/.config/hypr/scripts/monitor-brightness" up ;;
+    brightness-down) exec "$HOME/.config/hypr/scripts/monitor-brightness" down ;;
+    audio|volume) exec "$HOME/.config/hypr/scripts/volume-panel" ;;
+    overview) exec "$HOME/.config/hypr/scripts/desktop-tools" overview ;;
+    shortcuts) exec "$HOME/.config/hypr/scripts/desktop-tools" shortcuts ;;
+    search) exec "$HOME/.config/hypr/scripts/app-launcher" ;;
+    wifi) exec "$HOME/.config/hypr/scripts/wifi-panel" ;;
+    bluetooth) exec "$HOME/.config/hypr/scripts/bluetooth-panel" ;;
+    screenshot) sleep 0.2; exec "$HOME/.config/hypr/scripts/screenshot" region ;;
+    clipboard) exec "$HOME/.config/hypr/scripts/clipboard-menu" ;;
+    *) exit 2 ;;
+esac

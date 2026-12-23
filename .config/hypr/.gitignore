@@ -6,3 +6,8 @@ task_plan.md
 
 # Keep personal/large wallpaper files local. wallpapers/README.md remains tracked.
 wallpapers/current.*
+
+# Generated Python files and rollback helpers tied to ignored local snapshots.
+__pycache__/
+*.py[cod]
+scripts/restore-*

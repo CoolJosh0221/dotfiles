@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi Networks
+Exec=/home/hosh/.config/hypr/scripts/wifi-panel
+Icon=network-wireless
+Terminal=false
+Categories=Utility;
+Keywords=wireless;network;connect;band;

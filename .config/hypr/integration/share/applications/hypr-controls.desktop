@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Control Center
+Exec=/home/hosh/.config/hypr/scripts/control-center open
+Icon=preferences-system
+Terminal=false
+Categories=Utility;
+Keywords=settings;volume;bluetooth;audio;

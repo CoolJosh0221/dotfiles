@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Workspace Overview
+Exec=/home/hosh/.config/hypr/scripts/desktop-tools overview
+Icon=view-grid-symbolic
+Terminal=false
+Categories=Utility;
+Keywords=windows;workspaces;switch;drag;

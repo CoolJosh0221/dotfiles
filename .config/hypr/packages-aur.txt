@@ -1,0 +1,5 @@
+# Installed foreign/AUR packages used here; review their PKGBUILDs before installation.
+fcitx5-hazkey-bin
+vicinae-bin
+wezterm-nightly-bin
+wlogout

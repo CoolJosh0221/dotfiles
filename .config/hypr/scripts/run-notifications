@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+config=$("$HOME/.config/hypr/scripts/control-center" prepare)
+exec swaync -c "$config" -s "$HOME/.config/hypr/swaync/style.css"

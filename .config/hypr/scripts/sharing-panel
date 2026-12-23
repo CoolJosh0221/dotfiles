@@ -1,0 +1,46 @@
+#!/usr/bin/python3
+"""Screen-sharing readiness and nearby presentation controls."""
+from pathlib import Path
+import subprocess
+import gi
+gi.require_version('Gtk', '3.0')
+gi.require_version('Gdk', '3.0')
+from gi.repository import Gtk, Gdk
+from panel_behavior import install
+ROOT = Path(__file__).resolve().parent.parent
+
+class Sharing(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id='local.hypr.Sharing')
+        self.window = None
+    def do_activate(self):
+        if self.window:
+            self.window.present(); return
+        self.window = Gtk.ApplicationWindow(application=self, title='Screen sharing')
+        self.window.set_default_size(540, 360)
+        self.window.connect('key-press-event', self.key)
+        install(self.window, self)
+        css = Gtk.CssProvider(); css.load_from_path(str(ROOT/'ui/panels.css'))
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, 800)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin=24)
+        self.window.add(box)
+        title = Gtk.Label(label='Screen sharing', xalign=0)
+        title.get_style_context().add_class('title'); box.pack_start(title, False, False, 0)
+        ready = subprocess.run(['systemctl','--user','is-active','--quiet','xdg-desktop-portal-hyprland.service'], timeout=3).returncode == 0
+        label = Gtk.Label(label='● Hyprland sharing service is ready' if ready else 'Sharing service is not running yet; your app can start it on demand.', xalign=0, wrap=True)
+        label.get_style_context().add_class('section'); box.pack_start(label, False, False, 0)
+        box.pack_start(Gtk.Label(label='In your call or meeting, choose Share Screen. Then select a window or monitor in the chooser and confirm. Stop sharing from that same app.', xalign=0, wrap=True, max_width_chars=52), False, False, 0)
+        box.pack_start(Gtk.Label(label='Before presenting', xalign=0), False, False, 0)
+        for text,command in [('Toggle Do Not Disturb',['swaync-client','-d']),('Mute / unmute microphone',[str(ROOT/'scripts/osd-control'),'mic-mute']),('Screenshot and annotate',[str(ROOT/'scripts/quick-control'),'annotate'])]:
+            button=Gtk.Button(label=text)
+            button.connect('clicked', self.action, command)
+            box.pack_start(button, False, False, 0)
+        self.window.show_all()
+    def action(self, _, command):
+        subprocess.Popen(command)
+        self.quit()
+    def key(self, _, event):
+        if event.keyval == Gdk.KEY_Escape:
+            self.quit(); return True
+        return False
+if __name__ == '__main__': Sharing().run()

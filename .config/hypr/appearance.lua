@@ -6,10 +6,10 @@ hl.config({
 		border_size = 1,
 		col = {
 			active_border = {
-				colors = { "rgba(82aaffff)", "rgba(c099ffff)" },
+				colors = { "rgba(b6a0dfff)" },
 				angle = 45,
 			},
-			inactive_border = "rgba(444a7370)",
+			inactive_border = "rgba(4c425eaa)",
 		},
 		resize_on_border = true,
 		-- This is only the master switch. No window tears without an explicit
@@ -71,11 +71,11 @@ hl.config({
 hl.curve("tn_fast", { type = "bezier", points = { { 0.22, 1 }, { 0.36, 1 } } })
 hl.curve("tn_linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 
-hl.animation({ leaf = "global", enabled = true, speed = 8, bezier = "tn_fast" })
-hl.animation({ leaf = "windows", enabled = true, speed = 7, bezier = "tn_fast" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 7, bezier = "tn_fast", style = "popin 96%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 7, bezier = "tn_linear", style = "popin 96%" })
-hl.animation({ leaf = "fade", enabled = true, speed = 8, bezier = "tn_fast" })
-hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "tn_fast" })
-hl.animation({ leaf = "layers", enabled = true, speed = 8, bezier = "tn_fast" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 7, bezier = "tn_fast", style = "slide" })
+hl.animation({ leaf = "global", enabled = true, speed = 2.5, bezier = "tn_fast" })
+hl.animation({ leaf = "windows", enabled = true, speed = 2.5, bezier = "tn_fast" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2.5, bezier = "tn_fast", style = "popin 98%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.5, bezier = "tn_linear", style = "popin 98%" })
+hl.animation({ leaf = "fade", enabled = true, speed = 2.5, bezier = "tn_fast" })
+hl.animation({ leaf = "border", enabled = true, speed = 2, bezier = "tn_fast" })
+hl.animation({ leaf = "layers", enabled = true, speed = 2.5, bezier = "tn_fast" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5, bezier = "tn_fast", style = "slidefade 12%" })

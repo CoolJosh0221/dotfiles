@@ -17,9 +17,14 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 -- environment, so this does not replace KDE's appearance settings.
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
+-- Native Wayland input, with Fcitx fallback for Qt and XWayland apps.
+hl.env("XMODIFIERS", "@im=fcitx")
+hl.env("QT_IM_MODULES", "wayland;fcitx;ibus")
+
 require("monitors")
 require("input")
 require("appearance")
 require("rules")
 require("bindings")
+require("panel-clicks")
 require("autostart")

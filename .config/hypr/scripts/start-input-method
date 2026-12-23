@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+fcitx5-remote --check >/dev/null 2>&1 && exit 0
+exec fcitx5 -D
