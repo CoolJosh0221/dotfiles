@@ -1,11 +1,14 @@
 :root {
 	--ui-font:
 		'Hanken Grotesk',
-		'Figtree',
-		'SUSE',
-		'Sofia Pro',
-		'DM Sans',
 		'Ubuntu',
+		'SUSE',
+		'DM Sans',
+		'Sofia Pro Light',
+		'IBM Plex Sans JP',
+		'IBM Plex Sans TC',
+		'Noto Sans JP',
+		'Noto Sans TC',
 		sans-serif;
 
 	--code-font:
