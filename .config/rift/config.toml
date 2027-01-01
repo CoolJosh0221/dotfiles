@@ -24,6 +24,8 @@ animation_easing = "ease_in_out"
 [settings.layout]
 mode = "scrolling"
 window_insertion_point = "next_to_selection"
+# Use Rift fullscreen for a quick look, then leave it with a focus arrow.
+exit_fullscreen_on_move_focus = true
 
 
 [settings.layout.traditional]
@@ -38,7 +40,12 @@ new_window_placement = "stack"
 
 
 [settings.layout.scrolling]
+# Start columns at 45%. A lone column fills the area until a second arrives.
 column_width_ratio = 0.45
+preserve_window_sizes = false
+expand_single_column = true
+# Reference, side by side, main task, wide view.
+preset_column_widths = [0.33, 0.45, 0.62, 0.90]
 min_column_width_ratio = 0.28
 max_column_width_ratio = 1.00
 alignment = "center"
@@ -175,6 +182,13 @@ app_rules = [
 "OptionRight + Shift + Tab" = "prev_window"
 
 
+# Cycle the selected column's width. Use the brackets below for fine adjustments.
+"OptionRight + W" = "switch_preset_column_width"
+"OptionRight + Shift + W" = { switch_preset_column_width = { backwards = true } }
+
+# Even out splits after rearranging windows.
+"OptionRight + 0" = "balance"
+
 "OptionRight + Equal" = "resize_window_grow"
 "OptionRight + Minus" = "resize_window_shrink"
 
@@ -190,6 +204,7 @@ app_rules = [
 "OptionRight + N" = { set_workspace_layout = { mode = "scrolling" } }
 "OptionRight + B" = { set_workspace_layout = { mode = "bsp" } }
 "OptionRight + M" = { set_workspace_layout = { mode = "master_stack" } }
+"OptionRight + Shift + M" = "promote_to_master"
 "OptionRight + T" = { set_workspace_layout = { mode = "traditional" } }
 
 
